@@ -2,11 +2,14 @@ import { PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js"
 import { useState } from "react";
 import Skeleton from "../shared/Skeleton";
 
+// 11/29/2026 server down of stripe
+
 const PaymentForm = ({ clientSecret , totalPrice}) => {
 
     const stripe = useStripe();
     const elements = useElements();
     const [errorMessage , setErrorMessage] = useState("");
+    
 
     const handleSubmit = async (e) => {
 
