@@ -12,6 +12,7 @@ import Login from './components/auth/Login.jsx'
 import PrivateRoute from './components/PrivateRoute.jsx'
 import Register from './components/auth/Register.jsx'
 import Checkout from './components/checkout/Checkout.jsx'
+import PaymentConfirmatioPage from './components/checkout/PaymentConfirmatioPage.jsx'
 
 function App() {
   
@@ -30,6 +31,7 @@ function App() {
 
               <Route path="/" element={<PrivateRoute  />} >
                   <Route path='/checkout' element={<Checkout/>}/>
+                  <Route path='/order-confirm' element={<PaymentConfirmatioPage/>}/>
               </Route> 
 
               <Route path="/" element={<PrivateRoute publicPage />} >
