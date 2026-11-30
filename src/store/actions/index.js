@@ -325,4 +325,25 @@ export const createStripePaymentSecret
             console.log(error);
             toast.error(error?.response?.data?.message || "Failed to create clent-secret ");
         } 
-}
+};
+
+export const stripePaymentConfirmation
+  = (setErrorMessage , setLoading , toast) => async(dispatch , getState) => { // if any error happen then add dispatch in the async function 
+        try{ 
+            const { response } = await api.post("/order/users/payment/online",{
+            });
+
+            if(response.data){
+                localStorage.removeItem("cartItems");
+                localStorage.removeItem("client-secret");
+                dispatch({ type : "REMOVE_CLIENT_SECRET_ADDRESS"});
+                dispatch({ type : "CLEAR_CART"});
+                toast.success("Order Accepted");
+            } else{
+                setErrorMessage("Payment Failed . Please try again");
+            } 
+                                      
+        } catch(error){
+           setErrorMessage("Payment Failed . Please try again");
+        } 
+};
