@@ -255,6 +255,7 @@ export const clearCheckOutAddress = () => {
 
 
 export const selectUserChecOutAddress = (address) => {
+    localStorage.setItem("CHECKOUT_ADDRESS" , JSON.stringify(address));
     return {
         type : "SELECT_CHECKOUT_ADDRESS",
         payload : address,
@@ -328,10 +329,9 @@ export const createStripePaymentSecret
 };
 
 export const stripePaymentConfirmation
-  = (setErrorMessage , setLoading , toast) => async(dispatch , getState) => { // if any error happen then add dispatch in the async function 
+  = (sendData , setErrorMessage , setLoading , toast) => async(dispatch , getState) => { // if any error happen then add dispatch in the async function 
         try{ 
-            const { response } = await api.post("/order/users/payment/online",{
-            });
+            const { response } = await api.post("/order/users/payment/online",sendData);
 
             if(response.data){
                 localStorage.removeItem("cartItems");

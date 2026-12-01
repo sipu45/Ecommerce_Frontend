@@ -1,7 +1,7 @@
 import { Skeleton } from "@mui/material";
 import { useEffect, useState } from "react";
 import { FaCheckCircle } from "react-icons/fa";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom"
 import { stripePaymentConfirmation } from "../../store/actions";
 import toast from "react-hot-toast";
@@ -9,7 +9,7 @@ import toast from "react-hot-toast";
 const PaymentConfirmatioPage = () => {
 
     const location = useLocation();
-    const searchParams = URLSearchParams(location.search);
+    const searchParams = new  URLSearchParams(location.search);
     const dispatch = useDispatch();
     const [errorMessage , setErrorMessage] = useState("");
     const { cart } = useSelector((state) => state.carts);
@@ -19,6 +19,9 @@ const PaymentConfirmatioPage = () => {
     const paymentIntent = searchParams.get("payment_intent");
     const clientSecret =  searchParams.get("payment_intent_client_secret");
     const redirectStatus = searchParams.get("redirect_status");
+     const   selectedUserCheckOutAddress  =  localStorage.getItem("CHECKOUT_ADDRESS")
+        ? JSON.parse(localStorage.getItem("CHECKOUT_ADDRESS"))
+        : [];
 
     useEffect(() => {
         if(paymentIntent && 
@@ -27,7 +30,17 @@ const PaymentConfirmatioPage = () => {
             cart &&
             cart?.length > 0
         ){
-            dispatch(stripePaymentConfirmation(setErrorMessage, setLoading , toast));
+            const sendData = {
+                addressId : selectedUserCheckOutAddress.addressId,
+                pgName : "stripe",
+                paymentIntent : paymentIntent,
+                pgStatus : "successed",
+                pgResponseMessage : "Payment Successful",
+            };
+            console.log("sendData" , sendData);
+            console.log(selectedUserCheckOutAddress);
+
+            dispatch(stripePaymentConfirmation(sendData ,setErrorMessage, setLoading , toast));
         }
     }, [paymentIntent, clientSecret , redirectStatus , cart]);
 

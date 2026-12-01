@@ -18,8 +18,12 @@ const cartItems = localStorage.getItem("cartItems")
         ? JSON.parse(localStorage.getItem("cartItems"))
         : [];
 
+const selectedUserCheckOutAddress = localStorage.getItem("CHECKOUT_ADDRESS")
+        ? JSON.parse(localStorage.getItem("CHECKOUT_ADDRESS"))
+        : [];
+
 const initialState = {
-    auth:{user:user},
+    auth:{user:user , selectedUserCheckOutAddress},
     carts:{cart:cartItems}
 };
 
