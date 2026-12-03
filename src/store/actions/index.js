@@ -325,6 +325,8 @@ export const createStripePaymentSecret
         } 
 };
 
+
+//create payment intent with user profiles
 export const stripePaymentConfirmation
   = (sendData , setErrorMessage , setLoading , toast) => async(dispatch , getState) => { // if any error happen then add dispatch in the async function 
         try{ 
