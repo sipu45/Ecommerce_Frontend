@@ -321,12 +321,13 @@ export const createStripePaymentSecret
 
         } catch(error){
             console.log(error);
-            toast.error(error?.response?.data?.message || "Failed to create clent-secret ");
+            toast.error(error?.response?.data?.message || "Failed to create client-secret ");
         } 
 };
 
 
 //create payment intent with user profiles
+// Understanding the admin profile
 export const stripePaymentConfirmation
   = (sendData , setErrorMessage , setLoading , toast) => async(dispatch , getState) => { // if any error happen then add dispatch in the async function 
         try{ 
@@ -346,6 +347,7 @@ export const stripePaymentConfirmation
             } 
                                       
         } catch(error){
-           setErrorMessage("Payment Failed . Please try again");
+           console.error("Payment failed:", error);
+           setErrorMessage("Payment Failed . Please try again" );
         } 
 };
