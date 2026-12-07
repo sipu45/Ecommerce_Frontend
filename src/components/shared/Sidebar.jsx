@@ -1,10 +1,14 @@
 import { FaTachometerAlt } from "react-icons/fa";
 import { useSelector } from "react-redux";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { adminNavigation } from "../../utils";
+import { ClassNames } from "@emotion/react";
 
 const Sidebar = ({isProfileLayout = false}) => {
     const pathName = useLocation().pathname;
     const {user} = useSelector((state) => state.auth);
+
+    const sideBarLayout = adminNavigation;
 
 
   return (
@@ -16,9 +20,30 @@ const Sidebar = ({isProfileLayout = false}) => {
             </h1>
       </div>
 
-      <nav>
-        
-      </nav>
+        <nav className='flex flex-1 flex-col'>
+                <ul role='list' className='flex flex-1 flex-col gap-y-7'>
+                        <li>
+                            <ul role='list' className='-mx-2 space-y-4'>
+                                {sideBarLayout.map((item) => (
+                                    <li key={item.name}>
+                                        <Link
+                                            to={item.href}
+                                            className={ClassNames(
+                                                pathName === item.href
+                                                ? "bg-custom-blue text-white"
+                                                : "text-gray-400 hover:bg-gray-800 hover:text-white",
+                                                "group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6"
+                                            )}>
+
+                                                <item.icon className="text-2xl" />
+                                                {item.name}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </li>
+                </ul>
+        </nav>
     </div>
   )
 }
