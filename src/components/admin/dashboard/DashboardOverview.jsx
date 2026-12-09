@@ -12,10 +12,10 @@ const DashboardOverview = ({title , amount , Icon , revenue = false}) => {
                    <Icon className="text-slate-800 text-2xl" />
             </div>
 
-            <div className="font-bold text-slate-800 text-3xl">
+            <h1 className="font-bold text-slate-800 text-3xl">
                   {revenue ? "$" : null}
                   {revenue ? formatRevenue(convertedAmount) : convertedAmount}
-            </div>
+            </h1>
       </div>
     </>
   )
