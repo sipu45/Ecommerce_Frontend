@@ -1,10 +1,27 @@
 import { FaBoxOpen, FaDollarSign, FaShoppingCart } from "react-icons/fa";
 import DashboardOverview from "./DashboardOverview"
-import { MdAttachMoney } from "react-icons/md";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { analyticsAction } from "../../../store/actions";
 
 const Dashboard = () => {
 
-  const {productCount , totalRevenue , totalOrders} = { "productCount": "60", "totalRevenue": "9477.5", "totalOrders": "4" };
+  const dispatch = useDispatch();
+
+
+  const {
+     analytics : { productCount , totalRevenue , totalOrders }
+     }  = useSelector((state) => state.admin);
+
+
+  useEffect(() => {
+    dispatch(analyticsAction());
+  } , [dispatch]);
+
+  if(isLoading){
+    
+  }
+
 
   return (
       <div>

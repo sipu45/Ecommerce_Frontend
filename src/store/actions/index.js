@@ -353,3 +353,11 @@ export const stripePaymentConfirmation
            setErrorMessage("Payment Failed . Please try again" );
         } 
 };
+
+export const analyticsAction = () => async(dispatch , getState) => { // if any error happen then add dispatch in the async function 
+        try{  
+                                      
+        } catch(error){
+           
+        } 
+};

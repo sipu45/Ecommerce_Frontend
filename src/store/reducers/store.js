@@ -35,6 +35,7 @@ export const store = configureStore({
           carts : cartReducer,
           auth : authReducer,
           payment : paymentMethodReducer,
+          admin : adminReducer,
         },
     preloadedState:initialState,
 });
