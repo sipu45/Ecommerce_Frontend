@@ -3,11 +3,13 @@ import DashboardOverview from "./DashboardOverview"
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { analyticsAction } from "../../../store/actions";
+import Loader from "../../shared/Loader";
+import ErrorPage from "../../shared/ErrorPage";
 
 const Dashboard = () => {
 
   const dispatch = useDispatch();
-
+  const { isLoading , errorMessage} = useSelector((state) => state.errors);
 
   const {
      analytics : { productCount , totalRevenue , totalOrders }
@@ -19,8 +21,12 @@ const Dashboard = () => {
   } , [dispatch]);
 
   if(isLoading){
-    
+    return  <Loader />
   }
+
+ if(errorMessage){
+    return <ErrorPage message={errorMessage} />
+ }
 
 
   return (
