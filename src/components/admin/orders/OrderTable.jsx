@@ -1,92 +1,94 @@
-import { DataGrid } from "@mui/x-data-grid"
+import { DataGrid } from '@mui/x-data-grid'
+import { adminOrderTableColumn } from '../../helper/TableColumn';
+import { useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+// import Modal from '../../shared/Modal';
+// import UpdateOrderForm from './UpdateOrderForm';
 
-const OrderTable = () => {
+const OrderTable = ({ adminOrder, pagination}) => {
+  const [updateOpenModal, setUpdateOpenModal] = useState(false);
+  const [selectedItem, setSelectedItem] = useState("");
+  const [loader, setLoader] = useState(false);
+  const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(
+    pagination?.pageNumber + 1 || 1
+  );
 
-  const columns = [
-  { 
-    sortable: false,
-    disableColumnMenu: true,
-    field: 'id',
-    headerName: "orderId",
-    minWidth: 180,
-    headerAlign: 'center',
-    editable: false,
-    headerClassName: 'text-black font-semibold border',
-    cellClassName: "text-slate-700 font-normal border",
-    renderHeader: (params) => <span className="text-center"> Order ID </span>
+  const [searchParams] = useSearchParams();
+  const params = new URLSearchParams(searchParams);
+  const pathname = useLocation().pathname;
 
-   },
-  { 
-    sortable: false,
-    disableColumnMenu: true,
-    field: 'firstName',
-    headerName: "firstName",
-    minWidth: 180,
-    headerAlign: 'center',
-    editable: false,
-    headerClassName: 'text-black font-semibold border',
-    cellClassName: "text-slate-700 font-normal border",
-    renderHeader: (params) => <span className="text-center"> First Name </span>
+const tableRecords = adminOrder?.map((item) => {
+  return {
+    id: item.orderId,
+    email: item.email,
+    totalAmount: item.totalAmount,
+    status: item.orderStatus,
+    date: item.orderDate,
+  }
+});
 
-   },
-  {
-    field: 'lastName',
-    headerName: 'Last name',
-    width: 150,
-    editable: true,
-  },
-  {
-    field: 'age',
-    headerName: 'Age',
-    type: 'number',
-    width: 110,
-    editable: true,
-  },
-  {
-    field: 'fullName',
-    headerName: 'Full name',
-    rowHeader: true,
-    description: 'This column has a value getter and is not sortable.',
-    sortable: false,
-    width: 160,
-    valueGetter: (value, row) => `${row.firstName || ''} ${row.lastName || ''}`,
-  },
-];
+const handlePaginationChange = (paginationModel) => {
+  const page = paginationModel.page + 1;
+  setCurrentPage(page);
+  params.set("page", page.toString());
+  navigate(`${pathname}?${params}`)
+}
 
-const rows = [
-  { id: 1, lastName: 'Snow', firstName: 'Jon', age: 14 },
-  { id: 2, lastName: 'Lannister', firstName: 'Cersei', age: 31 },
-  { id: 3, lastName: 'Lannister', firstName: 'Jaime', age: 31 },
-  { id: 4, lastName: 'Stark', firstName: 'Arya', age: 11 },
-  { id: 5, lastName: 'Targaryen', firstName: 'Daenerys', age: null },
-  { id: 6, lastName: 'Melisandre', firstName: null, age: 150 },
-  { id: 7, lastName: 'Clifford', firstName: 'Ferrara', age: 44 },
-  { id: 8, lastName: 'Frances', firstName: 'Rossini', age: 36 },
-  { id: 9, lastName: 'Roxie', firstName: 'Harvey', age: 65 },
-];
+const handleEdit = (order) => {
+  setSelectedItem(order);
+  setUpdateOpenModal(true);
+}
 
   return (
-      <div>
-          <h1 className="text-slate-800 text-3xl text-center font-bold pb-6 uppercase ">
-            All Orders
-          </h1>
+    <div>
+      <h1 className='text-slate-800 text-3xl text-center font-bold pb-6 uppercase'>
+        All Orders
+      </h1>
 
-          <DataGrid
-                  rows={rows}
-                  columns={columns}
-                  initialState={{
-                    pagination: {
-                      paginationModel: {
-                        pageSize: 5,
-                      },
-                    },
-                  }}
-                  pageSizeOptions={[5]}
-                  checkboxSelection
-                  disableRowSelectionOnClick
+      <div>
+         <DataGrid
+         className='w-full'
+            rows={tableRecords}
+            columns={adminOrderTableColumn(handleEdit)}
+            paginationMode='server'
+            rowCount={pagination?.totalElements || 0}
+            initialState={{
+              pagination: {
+                paginationModel: {
+                  pageSize: pagination?.pageSize || 10,
+                  page: currentPage - 1,
+                },
+              },
+            }}
+            onPaginationModelChange={handlePaginationChange}
+            disableRowSelectionOnClick
+            disableColumnResize
+            pageSizeOptions={[pagination?.pageSize || 10]}
+            pagination
+            paginationOptions={{
+              showFirstButton: true,
+              showLastButton: true,
+              hideNextButton: currentPage === pagination?.totalPages,
+            }}
           />
       </div>
+
+      {/* <Modal
+        open={updateOpenModal}
+        setOpen={setUpdateOpenModal}
+        title='Update Order Status'>
+          <UpdateOrderForm
+            setOpen={setUpdateOpenModal}
+            open={updateOpenModal}
+            loader={loader}
+            setLoader={setLoader}
+            selectedId={selectedItem.id}
+            selectedItem={selectedItem}
+            />
+      </Modal> */}
+    </div>
   )
 }
 
-export default OrderTable
+export default OrderTable;
