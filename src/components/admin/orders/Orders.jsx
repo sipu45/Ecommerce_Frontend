@@ -9,7 +9,7 @@ const Orders = () => {
   
   const {adminOrder, pagination} = useSelector((state) => state.order);
 
-  useOrderFilter();
+  // useOrderFilter();
 
   const emptyOrder = !adminOrder || adminOrder?.length ===0;
   return (
