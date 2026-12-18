@@ -5,7 +5,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 // import Modal from '../../shared/Modal';
 // import UpdateOrderForm from './UpdateOrderForm';
 
-const OrderTable = ({ adminOrder, pagination}) => {
+const OrderTable = ({ adminOrders, pagination}) => {
   const [updateOpenModal, setUpdateOpenModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState("");
   const [loader, setLoader] = useState(false);
@@ -18,7 +18,7 @@ const OrderTable = ({ adminOrder, pagination}) => {
   const params = new URLSearchParams(searchParams);
   const pathname = useLocation().pathname;
 
-const tableRecords = adminOrder?.map((item) => {
+const tableRecords = adminOrders?.map((item) => {
   return {
     id: item.orderId,
     email: item.email,
