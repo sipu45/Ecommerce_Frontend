@@ -22,7 +22,7 @@ const useOrderFilter = () =>{
         console.log("QUERY STRING",queryString);
 
 
-        dispatch(getOrdersForDashboard);
+        dispatch(getOrdersForDashboard(queryString));
 
     },[dispatch,searchParams]);
 

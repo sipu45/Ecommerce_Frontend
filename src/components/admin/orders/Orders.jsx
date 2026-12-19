@@ -9,11 +9,12 @@ const Orders = () => {
   // const pagination = { pageNumber: 0, pageSize: 50, totalElements: 11, totalPages: 1, lastPage: true };
   
   const {adminOrders, pagination} = useSelector((state) => state.order);
+  console.log(adminOrders);
 
 
   useOrderFilter();
 
-  const emptyOrder = !adminOrders || adminOrders?.length ===0;
+  const emptyOrder = !adminOrders || adminOrders?.length === 0;
   return (
     <div className='pb-6 pt-20'>
         {emptyOrder ? (
@@ -28,4 +29,4 @@ const Orders = () => {
   )
 }
 
-export default Orders
+export default Orders;
