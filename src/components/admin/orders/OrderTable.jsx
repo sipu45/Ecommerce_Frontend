@@ -74,7 +74,7 @@ const handleEdit = (order) => {
           />
       </div>
 
-      <Modal
+      {/* <Modal
         open={updateOpenModal}
         setOpen={setUpdateOpenModal}
         title='Update Order Status'>
@@ -86,7 +86,7 @@ const handleEdit = (order) => {
             selectedId={selectedItem.id}
             selectedItem={selectedItem}
             />
-      </Modal>
+      </Modal> */}
     </div>
   )
 }
