@@ -3,7 +3,8 @@ import { adminOrderTableColumn } from '../../helper/TableColumn';
 import { useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import Modal from '../../shared/Modal';
-// import UpdateOrderForm from './UpdateOrderForm';
+import UpdateOrderForm from './UpdateOrderForm';
+
 
 const OrderTable = ({ adminOrders, pagination}) => {
   const [updateOpenModal, setUpdateOpenModal] = useState(false);
@@ -74,7 +75,7 @@ const handleEdit = (order) => {
           />
       </div>
 
-      {/* <Modal
+      <Modal
         open={updateOpenModal}
         setOpen={setUpdateOpenModal}
         title='Update Order Status'>
@@ -86,7 +87,7 @@ const handleEdit = (order) => {
             selectedId={selectedItem.id}
             selectedItem={selectedItem}
             />
-      </Modal> */}
+      </Modal>
     </div>
   )
 }
