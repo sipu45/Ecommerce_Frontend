@@ -7,6 +7,8 @@ import Select from "@mui/material/Select"
 import { useState } from "react";
 import Spinners from "../../shared/Spinners";
 import { useDispatch } from "react-redux";
+import { updateOrderStatusFromDashboard } from "../../../store/actions";
+import toast from "react-hot-toast";
 
 const ORDER_STATUSES =[
     "Pending",
@@ -17,7 +19,7 @@ const ORDER_STATUSES =[
     "Accepted",
 ];
 
-const UpdateOrderForm = ({setOpen , selectedId , selectedItem , loader}) => {
+const UpdateOrderForm = ({setOpen , selectedId , selectedItem , loader , setLoader}) => {
     const [orderStatus , setOrderStatus ] = useState(selectedItem?.status || "Accepted");
     const [error , setError ] = useState();
     const dispatch = useDispatch();
@@ -28,7 +30,12 @@ const UpdateOrderForm = ({setOpen , selectedId , selectedItem , loader}) => {
             setError("Order status is reuired");
             return;
         }
-        dispatch();
+        dispatch(updateOrderStatusFromDashboard(
+            selectedId,
+            orderStatus,
+            toast,
+            setLoader
+        ));
 
     }
 
