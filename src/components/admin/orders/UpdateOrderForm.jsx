@@ -6,6 +6,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select"
 import { useState } from "react";
 import Spinners from "../../shared/Spinners";
+import { useDispatch } from "react-redux";
 
 const ORDER_STATUSES =[
     "Pending",
@@ -19,9 +20,22 @@ const ORDER_STATUSES =[
 const UpdateOrderForm = ({setOpen , selectedId , selectedItem , loader}) => {
     const [orderStatus , setOrderStatus ] = useState(selectedItem?.status || "Accepted");
     const [error , setError ] = useState();
+    const dispatch = useDispatch();
+
+    const updateOrderStatus = (e) => {
+        e.preventDefault();
+        if(!orderStatus){
+            setError("Order status is reuired");
+            return;
+        }
+        dispatch();
+
+    }
+
+
   return (
     <div className = 'py-5 relative h-full'>
-        <form className="space-y-4" onSubmit={""}>
+        <form className="space-y-4" onSubmit={updateOrderStatus}>
             <FormControl fullWidth variant="outlined">
                 <InputLabel>Order Status</InputLabel>
                 <Select 
