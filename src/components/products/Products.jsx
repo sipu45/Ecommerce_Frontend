@@ -18,7 +18,7 @@ import Paginations from "../shared/Paginations";
 
 
 const Products = () => {
-  // Fetching errors rom react redux store
+  // Fetching errors from react redux store
    const {isLoading , errorMessage} = useSelector(
           (state) => state.errors
    );
