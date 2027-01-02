@@ -126,5 +126,5 @@ const emptyProduct = !products || products?.length === 0 ;
   )
 }
 
-export default AdminProducts
+export default AdminProducts;
 
